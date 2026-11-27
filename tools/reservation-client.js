@@ -18,6 +18,7 @@
       send: "Envoyer la demande", sending: "Envoi en cours…", waOpening: "Ouverture de WhatsApp…",
       note: "Vous recevez une confirmation par e-mail. Notre équipe vous confirme la table par WhatsApp ou par téléphone.",
       thanks: "Merci !",
+      doneWa: "Votre demande est prête dans WhatsApp : appuyez sur « Envoyer » pour la transmettre à MIYU. Notre équipe vous confirme la table rapidement.",
       done: function (d) {
         return "Votre demande pour " + (d.personnes === "1" ? "1 personne" : d.personnes + " personnes") + ", le " +
           d.date.split("-").reverse().join("/") + " à " + d.heure + " (" + d.espaceLabel + "), est bien reçue. " +
@@ -38,6 +39,7 @@
       send: "Send request", sending: "Sending…", waOpening: "Opening WhatsApp…",
       note: "You will receive a confirmation by email. Our team will confirm your table by WhatsApp or phone.",
       thanks: "Thank you!",
+      doneWa: "Your request is ready in WhatsApp: tap “Send” to pass it on to MIYU. Our team will confirm your table shortly.",
       done: function (d) {
         return "Your request for " + (d.personnes === "1" ? "1 guest" : d.personnes + " guests") + " on " +
           d.date.split("-").reverse().join("/") + " at " + d.heure + " (" + d.espaceLabel + ") has been received. " +
@@ -213,22 +215,30 @@
     var btn = dlg.querySelector(".send");
     btn.disabled = true; btn.textContent = T.sending; setMsg("");
     fetch("/api/reservation", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
-      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }).then(function (j) { j.status = r.status; return j; }); })
       .then(function (res) {
-        if (res && res.ok) {
-          data.espaceLabel = T.espaces[ESPACES.indexOf(data.espace)] || data.espace;
-          dlg.querySelector(".done-text").textContent = T.done(data);
-          dlg.classList.add("sent");
-          if (wa && !wa.closed) wa.location.href = waUrl;
-          dlg.querySelector(".ok").focus();
-          d.message.value = "";
-        } else {
+        // Données refusées par le serveur (422) : le visiteur doit corriger le formulaire.
+        if (!res.ok && res.status === 422) {
           if (wa) wa.close();
-          setMsg((res && res.error) || T.eSend, true);
+          setMsg(res.error || T.eSend, true);
+          return;
         }
+        // E-mail parti (ok) ou non (service indisponible, réseau…) : la demande part dans tous les cas par WhatsApp.
+        sent(res.ok);
       })
-      .catch(function () { if (wa) wa.close(); setMsg(T.eNet, true); })
+      .catch(function () { sent(false); })
       .then(function () { busy = false; btn.disabled = false; btn.textContent = T.send; });
+
+    // Écran « Merci » + ouverture de WhatsApp MIYU avec le message rempli.
+    function sent(emailOk) {
+      data.espaceLabel = T.espaces[ESPACES.indexOf(data.espace)] || data.espace;
+      dlg.querySelector(".done-text").textContent = emailOk ? T.done(data) : T.doneWa;
+      dlg.classList.add("sent");
+      if (wa && !wa.closed) wa.location.href = waUrl;
+      else if (!data.site) location.href = waUrl; // fenêtre bloquée par le navigateur : on y va dans cet onglet
+      dlg.querySelector(".ok").focus();
+      d.message.value = "";
+    }
   }
 
   // Lien WhatsApp vers WA_NOTIF avec toutes les infos de la réservation (message déjà rempli).
