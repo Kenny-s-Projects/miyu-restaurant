@@ -15,7 +15,7 @@ sauf s'il écrit en anglais. Les textes du site, les commentaires du code et les
 | Domaine | `miyurestaurant.com` (+ `www`), DNS chez Hostinger : `@` ALIAS → `miyurestaurant.com.cdn.hstgr.net`, `www` CNAME → `www.miyurestaurant.com.cdn.hstgr.net` (avant : `miyu-restaurant-zhmv.onrender.com`). Enregistrements Resend (`resend._domainkey`, `send`, `rsend`, `_dmarc`) à garder |
 | E-mails | Resend, domaine `miyurestaurant.com` vérifié ; expéditeur `reservations@miyurestaurant.com` (pas de boîte réelle derrière) |
 | WhatsApp | Meta, app « MIYU Réservations », compte WhatsApp Business « Miyu Restaurant & Lounge Bar Pointe-Noire », numéro expéditeur +1 555-491-5589 (Phone Number ID `1431382996729568`) |
-| Menus PDF | Google Drive (liens publics dans la source du design) |
+| Menus PDF | **Bar & boissons** : hébergé sur le site, `design/menus/bar-boissons.pdf` → `/menus/bar-boissons.pdf` (pour le changer : remplacer le fichier puis rebuild). **Restaurant, Lounge, Vins** : Google Drive (liens publics dans la logique de `design/Main.dc.html`) ; le PDF du restaurant fait 182 Mo, à compresser |
 | Ancien aperçu | `miyu-site-vitrine-cd-9583b654a7.netlify.app` (Netlify) : ne sert plus qu'à fournir la coque d'export, voir plus bas |
 
 ## Architecture
