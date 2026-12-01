@@ -3,8 +3,9 @@ import Experience from '../components/home/Experience'
 import MenusPreview from '../components/home/MenusPreview'
 import Events from '../components/home/Events'
 import Brigade from '../components/home/Brigade'
+import ReserveCTA from '../components/home/ReserveCTA'
 
-// Page d'accueil : assemble ses composants (étape 6).
+// Page d'accueil.
 export default function Home() {
   return (
     <>
@@ -13,6 +14,7 @@ export default function Home() {
       <MenusPreview />
       <Events />
       <Brigade />
+      <ReserveCTA />
     </>
   )
 }

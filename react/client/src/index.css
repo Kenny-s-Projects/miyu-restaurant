@@ -1,6 +1,53 @@
 /* Polices MIYU : Cormorant Garamond (titres), Jost (texte), Allura (accents manuscrits). */
-@import url('https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  body {
+    @apply m-0 bg-miyu-green font-sans text-miyu-ink antialiased;
+  }
+  a {
+    @apply text-miyu-gold no-underline transition-colors hover:text-miyu-gold-light;
+  }
+  :focus-visible {
+    outline: 2px solid theme('colors.miyu.gold');
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Texte doré dégradé (logo, mots en italique, accents manuscrits). */
+  .text-gold {
+    background: linear-gradient(100deg, #f6d9a4 0%, #efc688 35%, #b98a52 70%, #e8bf80 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Bouton or. */
+  .btn-gold {
+    background: linear-gradient(100deg, #f3d39c, #efc688 45%, #c39457);
+    color: theme('colors.miyu.green');
+  }
+  .btn-gold:hover {
+    filter: brightness(1.07);
+    color: theme('colors.miyu.green');
+  }
+  /* Motif d'arches en fond de section. */
+  .bg-arches {
+    background-color: theme('colors.miyu.green');
+    background-image:
+      radial-gradient(circle at 50% 100%, transparent 27px, rgba(239, 198, 136, 0.07) 28px, rgba(239, 198, 136, 0.07) 29px, transparent 30px),
+      radial-gradient(circle at 50% 100%, transparent 17px, rgba(239, 198, 136, 0.05) 18px, rgba(239, 198, 136, 0.05) 19px, transparent 20px);
+    background-size: 60px 30px;
+  }
+  /* Défilement horizontal sans barre visible (carrousels et menu sur téléphone). */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}

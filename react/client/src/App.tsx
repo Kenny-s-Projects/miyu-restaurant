@@ -1,27 +1,46 @@
 import { Route, Routes } from 'react-router-dom'
+import { LazyMotion, MotionConfig, domAnimation } from 'motion/react'
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
+import ScrollToTop from './components/layout/ScrollToTop'
+import { ReservationProvider } from './components/reservation/ReservationContext'
 import Home from './pages/Home'
 import Menu from './pages/Menu'
 import Contact from './pages/Contact'
 import Lounge from './pages/Lounge'
 
-// Routes FR et EN (/en/...). La page Lounge existe mais n'est liée nulle part (masquée).
+const PAGES = [
+  { path: '/', element: <Home /> },
+  { path: '/menu', element: <Menu /> },
+  { path: '/contact', element: <Contact /> },
+  { path: '/lounge', element: <Lounge /> }, // masquée : aucun lien n'y mène
+]
+
+// Routes FR (/, /menu…) et EN (/en/, /en/menu…). Motion en version allégée (LazyMotion) ;
+// reducedMotion="user" coupe les animations si le visiteur le demande à son système.
 export default function App() {
   return (
-    <>
-      <Header />
-      <main>
-        <Routes>
-          {['', '/en'].map((prefix) => [
-            <Route key={prefix + '/'} path={prefix + '/'} element={<Home />} />,
-            <Route key={prefix + '/menu'} path={prefix + '/menu'} element={<Menu />} />,
-            <Route key={prefix + '/contact'} path={prefix + '/contact'} element={<Contact />} />,
-            <Route key={prefix + '/lounge'} path={prefix + '/lounge'} element={<Lounge />} />,
-          ])}
-        </Routes>
-      </main>
-      <Footer />
-    </>
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
+        <ReservationProvider>
+          <ScrollToTop />
+          <div className="w-full overflow-hidden">
+            <Header />
+            <main>
+              <Routes>
+                {PAGES.map((p) => (
+                  <Route key={p.path} path={p.path} element={p.element} />
+                ))}
+                {PAGES.map((p) => (
+                  <Route key={'en' + p.path} path={p.path === '/' ? '/en' : '/en' + p.path} element={p.element} />
+                ))}
+                <Route path="*" element={<Home />} />
+              </Routes>
+            </main>
+            <Footer />
+          </div>
+        </ReservationProvider>
+      </MotionConfig>
+    </LazyMotion>
   )
 }
