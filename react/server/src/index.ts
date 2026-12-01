@@ -1,12 +1,12 @@
-import express from 'express'
+// Démarrage de l'API MIYU.
+import { createApp } from './app.js'
 
-// API MIYU : /healthz et /api/reservation ; en production, sert aussi le site construit (client/dist).
-// Complété aux étapes 1, 2 et 11.
-const app = express()
+// En local, lit server/.env s'il existe (Node ≥ 20.12) ; en production, les variables viennent de hPanel.
+try {
+  process.loadEnvFile()
+} catch {
+  /* pas de fichier .env : rien à faire */
+}
+
 const PORT = Number(process.env.PORT) || 10000
-
-app.get('/healthz', (_req, res) => {
-  res.json({ ok: true })
-})
-
-app.listen(PORT, () => console.log(`MIYU API sur le port ${PORT}`))
+createApp().listen(PORT, () => console.log(`MIYU API sur le port ${PORT}`))
