@@ -189,6 +189,14 @@ used.update(re.findall(r"/assets/([A-Za-z0-9._-]+)", galerie_html))
 for name in sorted(used):
     shutil.copy(ASSETS / name, pub_assets / name)
 
+# Menus PDF hébergés sur le site (design/menus → public/menus, servis sur /menus/<nom>.pdf).
+pub_menus = PUBLIC / "menus"
+pub_menus.mkdir(parents=True, exist_ok=True)
+for old in pub_menus.iterdir():
+    old.unlink()
+for pdf in sorted((ROOT / "design" / "menus").glob("*.pdf")):
+    shutil.copy(pdf, pub_menus / pdf.name)
+
 for lang, p in pages.items():
     print(f"OK {lang} {p.relative_to(ROOT)} {p.stat().st_size:,} octets")
 print(f"OK {len(used)} images dans public/assets · {len(extract(fr_src))} textes traduits")

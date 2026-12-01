@@ -146,6 +146,25 @@ const server = createServer(async (req, res) => {
     }
   }
 
+  // Menus PDF (public/menus) : affichés dans le navigateur, noms simples uniquement.
+  const menu = /^\/menus\/([a-z0-9][a-z0-9-]{0,60}\.pdf)$/.exec(url.pathname)
+  if (menu && (req.method === "GET" || req.method === "HEAD")) {
+    try {
+      const data = await readFile(new URL(`./public/menus/${menu[1]}`, import.meta.url))
+      res.writeHead(200, {
+        "Content-Type": "application/pdf",
+        "Content-Length": data.length,
+        "Content-Disposition": `inline; filename="MIYU-${menu[1]}"`,
+        "Cache-Control": "public, max-age=3600",
+        ...SECURITY_HEADERS,
+      })
+      return res.end(req.method === "HEAD" ? undefined : data)
+    } catch {
+      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" })
+      return res.end("Introuvable")
+    }
+  }
+
   if (req.method !== "GET" && req.method !== "HEAD") {
     res.writeHead(405, { Allow: "GET, HEAD" }); return res.end()
   }
