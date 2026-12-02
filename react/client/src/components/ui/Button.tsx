@@ -37,7 +37,7 @@ export default function Button({ children, variant = 'gold', size = 'md', to, hr
       </a>
     )
   return (
-    <button type="button" onClick={onClick} className={`${cls} cursor-pointer border-0`}>
+    <button type="button" onClick={onClick} className={`${cls} cursor-pointer bg-transparent ${variant === 'gold' ? 'border-0' : ''}`}>
       {children}
     </button>
   )
