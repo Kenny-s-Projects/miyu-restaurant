@@ -48,7 +48,7 @@ Réglages de l'application Node.js dans hPanel (site `miyurestaurant.com`) :
 |---|---|
 | Dossier racine | `react` (si on déploie le dépôt entier) ou `.` (si on déploie seulement le contenu de `react/`) |
 | Version de Node | 22 (20 fonctionne aussi) |
-| Commande de build | `npm run build` (build du site + pré-rendu + compilation de l'API + tests) |
+| Commande de build | `npm run build` (build du site + pré-rendu + compilation de l'API). Les tests ne tournent pas au build : la machine de build Hostinger bloque les connexions locales des tests HTTP. Lancer `npm run check` (build + tests) avant de pousser. |
 | Fichier d'entrée | `server/dist/index.js` |
 | Dossier de sortie | `.` |
 
