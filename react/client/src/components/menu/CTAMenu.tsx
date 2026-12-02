@@ -13,7 +13,7 @@ export default function CTAMenu({ menu }: { menu: Menu }) {
         <Button href={menu.pdf} external size="lg" className="!px-8 md:!text-[13px]">
           {t('Voir tout le menu en PDF ↗')}
         </Button>
-        <Button variant="outline" size="lg" onClick={open} className="!px-[30px] md:!text-[13px]">
+        <Button variant="outline" size="lg" onClick={() => open()} className="!px-[30px] md:!text-[13px]">
           {t('Réserver une table')}
         </Button>
       </div>

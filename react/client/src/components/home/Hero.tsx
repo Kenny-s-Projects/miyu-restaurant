@@ -39,7 +39,7 @@ export default function Hero() {
             )}
           </Reveal>
           <Reveal onMount delay={1.15} className="flex flex-wrap gap-3.5 pt-1.5">
-            <Button size="lg" onClick={open}>
+            <Button size="lg" onClick={() => open()}>
               {t('Réserver une table')}
             </Button>
             <Button size="lg" variant="outline" to={to('/menu')}>

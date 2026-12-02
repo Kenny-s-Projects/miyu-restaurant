@@ -54,7 +54,7 @@ export default function Header() {
           </Link>
           <button
             type="button"
-            onClick={open}
+            onClick={() => open()}
             className="btn-gold inline-flex min-h-11 cursor-pointer items-center rounded-full border-0 px-[26px] text-[13px] font-semibold uppercase tracking-[0.16em]"
           >
             {t('Réserver')}

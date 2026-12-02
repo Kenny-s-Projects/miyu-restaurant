@@ -21,7 +21,7 @@ export default function ReserveCTA() {
           {t('Votre table vous attend')}
         </Reveal>
         <div className="flex flex-wrap justify-center gap-3.5">
-          <Button size="lg" onClick={open}>
+          <Button size="lg" onClick={() => open()}>
             {t('Réserver en ligne')}
           </Button>
           <Button size="lg" variant="outline" href={contact.phoneHref} className="!tracking-[0.1em] normal-case">

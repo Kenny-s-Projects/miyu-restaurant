@@ -13,6 +13,10 @@ const app = (
   </StrictMode>
 )
 
-// Page pré-rendue (build, étape 10) : React reprend le HTML existant. En développement : rendu classique.
-if (root.firstElementChild) hydrateRoot(root, app)
-else createRoot(root).render(app)
+// Page pré-rendue (build) : React reprend le HTML existant. En développement, ou avec un paramètre dans l'adresse
+// (/menu?carte=vins : le HTML pré-rendu montre l'onglet par défaut), rendu classique.
+if (root.firstElementChild && !window.location.search) hydrateRoot(root, app)
+else {
+  root.innerHTML = ''
+  createRoot(root).render(app)
+}

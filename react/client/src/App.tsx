@@ -3,6 +3,7 @@ import { LazyMotion, MotionConfig, domAnimation } from 'motion/react'
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
 import ScrollToTop from './components/layout/ScrollToTop'
+import Seo from './components/layout/Seo'
 import { ReservationProvider } from './components/reservation/ReservationContext'
 import Home from './pages/Home'
 import Menu from './pages/Menu'
@@ -24,6 +25,7 @@ export default function App() {
       <MotionConfig reducedMotion="user">
         <ReservationProvider>
           <ScrollToTop />
+          <Seo />
           <div className="w-full overflow-hidden">
             <Header />
             <main>
