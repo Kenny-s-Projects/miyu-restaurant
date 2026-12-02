@@ -12,7 +12,6 @@ export const QUICK_GUESTS = ['1', '2', '3', '4', '5', '6', '8+']
 /** Valeur envoyée au serveur (français) ; le libellé affiché passe par t(). */
 export const AREAS = ['Table restaurant', 'Salon privé 1', 'Salon privé 2', 'Rooftop Lounge Club']
 
-/** Champs qu'on peut pré-remplir à l'ouverture de la fenêtre. */
 export interface BookingDraft {
   nom?: string
   tel?: string
