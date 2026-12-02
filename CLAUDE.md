@@ -47,6 +47,17 @@ npm start                   # http://localhost:10000
 npm run demo                # test en local sans clé : rien n'est envoyé, les e-mails et WhatsApp s'affichent sur /demo/
 ```
 
+## Version React (branche `react`, dossier `react/`)
+
+Refonte du site en **React + TypeScript + Tailwind + Motion** (`react/client`) et **Express + TypeScript** (`react/server`),
+contenu identique au site actuel. L'ancien site (racine du dépôt) est gardé tel quel. Détails : `react/README.md`.
+- Données dans `react/client/src/datas/`, traductions « texte français → anglais » dans `react/client/src/i18n/en.json`
+  (`npm run build` s'arrête s'il manque une traduction).
+- Pages pré-rendues au build (SEO, aperçus WhatsApp) ; Express sert l'API et le site construit.
+- Hostinger : dossier racine `react`, build `npm run build`, entrée `server/dist/index.js`, Node 22.
+- Le webmaster (Believe MBOLOKO) code aussi dans VS Code et pousse sur `react` : toujours récupérer ses commits
+  avant de travailler et partir de sa version.
+
 ## Mot-clé « liboke »
 
 Quand le webmaster écrit **« liboke »**, cela veut dire « merge et déploie » (ou « commit, push et déploie ») :

@@ -36,4 +36,29 @@ npm start        # production : node server/dist/index.js
 11. Production (build, start, Hostinger)
 12. Mise en ligne
 
-Chaque fichier encore vide indique en commentaire l'étape qui le remplira.
+Étapes 1 à 11 faites ; l'étape 12 (mise en ligne) se fait sur le go du webmaster.
+
+## Production (Hostinger)
+
+Une seule application Node : Express sert l'API **et** le site construit (`client/dist`, pages pré-rendues).
+
+Réglages de l'application Node.js dans hPanel (site `miyurestaurant.com`) :
+
+| Réglage | Valeur |
+|---|---|
+| Dossier racine | `react` (si on déploie le dépôt entier) ou `.` (si on déploie seulement le contenu de `react/`) |
+| Version de Node | 22 (20 fonctionne aussi) |
+| Commande de build | `npm run build` (build du site + pré-rendu + compilation de l'API + tests) |
+| Fichier d'entrée | `server/dist/index.js` |
+| Dossier de sortie | `.` |
+
+Variables d'environnement (hPanel › Node.js › Variables d'environnement), voir `server/.env.example` :
+`MAIL_TO`, `MAIL_FROM`, `RESEND_API_KEY` (secret) ; facultatif : `WHATSAPP_TOKEN` (secret),
+`WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_TO`, `GRAPH_API_VERSION`. `PORT` est fourni par Hostinger.
+
+Ce que sert Express : `/api/reservation`, `/healthz`, les pages (`/`, `/menu`, `/contact`, `/lounge` et `/en/…`,
+avec ou sans « / » final), `/images/`, `/icons/`, `/menus/*.pdf`, `/galerie/`, `sitemap.xml`, `robots.txt`.
+Anciennes adresses redirigées : `/assets/<image>` → `/images/<image>` ou `/icons/…`, `/favicon.ico`, `/en` → `/en/`.
+Adresse inconnue → accueil (dans la bonne langue).
+
+Vérifier après une mise en ligne : `https://miyurestaurant.com/healthz`, l'accueil FR et EN, la fenêtre de réservation.
