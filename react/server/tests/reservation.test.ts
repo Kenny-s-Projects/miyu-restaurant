@@ -2,6 +2,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import type { AddressInfo } from 'node:net'
+import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { createApp } from '../src/app.js'
 import { handleReservation } from '../src/services/reservation.js'
 import { buildConfirmation, buildEmail } from '../src/services/email.js'
@@ -136,12 +139,13 @@ async function withServer(opts: Parameters<typeof createApp>[0], run: (base: str
     server.close()
   }
 }
+// Les tests de l'API n'ont pas besoin du site construit.
 const post = (base: string, body: unknown, raw?: string) =>
   fetch(`${base}/api/reservation`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: raw ?? JSON.stringify(body) })
 
 test('route : /healthz, réservation acceptée, refusée, méthode et JSON invalides', async () => {
   const f = mockFetch()
-  await withServer({ env: mail, fetchImpl: f }, async (base) => {
+  await withServer({ env: mail, fetchImpl: f, siteDir: false }, async (base) => {
     assert.deepEqual(await (await fetch(`${base}/healthz`)).json(), { ok: true })
 
     const okRes = await post(base, ok)
@@ -161,11 +165,59 @@ test('route : /healthz, réservation acceptée, refusée, méthode et JSON inval
 })
 
 test('route : limite de demandes par IP (429)', async () => {
-  await withServer({ env: mail, fetchImpl: mockFetch(), limit: { max: 2, windowMs: 60_000 } }, async (base) => {
+  await withServer({ env: mail, fetchImpl: mockFetch(), limit: { max: 2, windowMs: 60_000 }, siteDir: false }, async (base) => {
     assert.equal((await post(base, ok)).status, 200)
     assert.equal((await post(base, ok)).status, 200)
     const third = await post(base, { ...ok, lang: 'en' })
     assert.equal(third.status, 429)
     assert.match((await third.json()).error, /Too many requests/)
+  })
+})
+
+// ---------- Site construit (faux dossier client/dist) ----------
+
+test('site : pages pré-rendues, fichiers, anciennes adresses, adresses inconnues', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'miyu-site-'))
+  const page = (rel: string, title: string) => {
+    mkdirSync(join(dir, rel, '..'), { recursive: true })
+    writeFileSync(join(dir, rel), `<!doctype html><title>${title}</title>`)
+  }
+  page('index.html', 'Accueil')
+  page('menu.html', 'La carte')
+  page('menu/index.html', 'La carte')
+  page('en/index.html', 'Home')
+  page('lounge.html', 'Lounge')
+  page('galerie/index.html', 'Galerie')
+  mkdirSync(join(dir, 'images'), { recursive: true })
+  writeFileSync(join(dir, 'images', 'maki.webp'), 'img')
+  mkdirSync(join(dir, 'assets'), { recursive: true })
+  writeFileSync(join(dir, 'assets', 'index-abc.js'), 'js')
+
+  await withServer({ env: mail, fetchImpl: mockFetch(), siteDir: dir }, async (base) => {
+    const get = (p: string) => fetch(base + p, { redirect: 'manual' })
+    const title = async (p: string) => (await (await get(p)).text()).match(/<title>(.*)<\/title>/)?.[1]
+
+    assert.equal(await title('/'), 'Accueil')
+    assert.equal(await title('/menu'), 'La carte') // sans « / » final
+    assert.equal(await title('/menu/'), 'La carte')
+    assert.equal(await title('/en/'), 'Home')
+    assert.equal((await get('/images/maki.webp')).status, 200)
+    assert.match((await get('/assets/index-abc.js')).headers.get('cache-control') ?? '', /immutable/)
+    assert.equal((await get('/lounge')).headers.get('x-robots-tag'), 'noindex, nofollow')
+
+    // Anciennes adresses → nouvelles
+    assert.equal((await get('/assets/maki.webp')).headers.get('location'), '/images/maki.webp')
+    assert.equal((await get('/assets/apercu-lien.jpg')).headers.get('location'), '/icons/og-image.jpg')
+    assert.equal((await get('/favicon.ico')).headers.get('location'), '/icons/favicon-32.png')
+    assert.equal((await get('/en')).headers.get('location'), '/en/')
+    assert.equal((await get('/galerie')).headers.get('location'), '/galerie/')
+    assert.equal(await title('/galerie/'), 'Galerie')
+
+    // Adresse inconnue → accueil dans la bonne langue ; /api inconnue → JSON 404 ; l'API marche toujours
+    assert.equal((await get('/nimporte-quoi')).headers.get('location'), '/')
+    assert.equal((await get('/en/nimporte-quoi')).headers.get('location'), '/en/')
+    assert.equal((await get('/api/inconnue')).status, 404)
+    assert.equal((await post(base, ok)).status, 200)
+    assert.equal((await get('/healthz')).status, 200)
   })
 })

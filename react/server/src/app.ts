@@ -1,6 +1,8 @@
-// Application Express : API MIYU. En production (étape 11), elle servira aussi le site construit (client/dist).
+// Application Express : API MIYU (/api/reservation, /healthz) et site React construit (client/dist).
+import compression from 'compression'
 import express, { type ErrorRequestHandler } from 'express'
 import { reservationRouter } from './routes/reservation.js'
+import { DEFAULT_SITE_DIR, serveSite } from './site.js'
 import type { Env, FetchLike } from './types.js'
 import { MSG } from './utils/validation.js'
 
@@ -8,11 +10,14 @@ export interface AppOptions {
   env?: Env
   fetchImpl?: FetchLike
   limit?: { max: number; windowMs: number }
+  /** Dossier du site construit ; false = API seule (tests). */
+  siteDir?: string | false
 }
 
-export function createApp({ env = process.env, fetchImpl = fetch, limit }: AppOptions = {}) {
+export function createApp({ env = process.env, fetchImpl = fetch, limit, siteDir = DEFAULT_SITE_DIR }: AppOptions = {}) {
   const app = express()
   app.disable('x-powered-by')
+  app.use(compression()) // pages et fichiers compressés (gzip)
   app.set('trust proxy', true) // derrière le CDN Hostinger : l'IP du visiteur vient de X-Forwarded-For
 
   // En-têtes de sécurité (repris du serveur actuel).
@@ -39,6 +44,11 @@ export function createApp({ env = process.env, fetchImpl = fetch, limit }: AppOp
     const status = err?.type === 'entity.too.large' ? 413 : 400
     res.status(status).json({ ok: false, error: status === 413 ? 'Requête trop volumineuse.' : MSG.fr.invalid })
   }
-  app.use(onError)
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ ok: false, error: 'Introuvable.' })
+  })
+  app.use('/api', onError)
+
+  if (siteDir) serveSite(app, siteDir)
   return app
 }
