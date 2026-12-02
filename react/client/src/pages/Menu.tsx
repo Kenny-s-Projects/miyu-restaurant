@@ -8,7 +8,6 @@ import CollectionProduct from '../components/menu/CollectionProduct'
 import { menus } from '../datas/menus'
 import type { MenuId } from '../types'
 
-// Page « La carte ». L'onglet choisi est dans l'adresse (/menu?carte=vins) : on peut partager un lien vers une carte.
 export default function Menu() {
   const [params, setParams] = useSearchParams()
   const menu = menus.find((x) => x.id === params.get('carte')) ?? menus[0]
@@ -18,7 +17,6 @@ export default function Menu() {
     <>
       <HeroSection active={menu.id} onSelect={select} />
       <section className="bg-miyu-green px-6 pb-[100px]">
-        {/* La clé change avec l'onglet : le contenu réapparaît en fondu. */}
         <m.div
           key={menu.id}
           id="menu-panel"

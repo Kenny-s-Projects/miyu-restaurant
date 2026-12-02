@@ -183,16 +183,16 @@ export const menus: Menu[] = [
         ],
         moreText: 'Prix auprès de notre équipe',
       },
-      {
-        title: 'Bouteilles au lounge',
-        total: 65,
-        unit: 'réf.',
-        items: [
-          { name: 'Champagnes, de Gobillard à Armand de Brignac', price: 'dès 60 000' },
-          { name: 'Cognacs, de Hennessy VS à Louis XIII', price: 'dès 60 000' },
-          { name: 'Whiskies, gins, vodkas, tequilas, liqueurs', price: 'dès 35 000' },
-        ],
-      },
+      // {
+      //   title: 'Bouteilles au lounge',
+      //   total: 65,
+      //   unit: 'réf.',
+      //   items: [
+      //     { name: 'Champagnes, de Gobillard à Armand de Brignac', price: 'dès 60 000' },
+      //     { name: 'Cognacs, de Hennessy VS à Louis XIII', price: 'dès 60 000' },
+      //     { name: 'Whiskies, gins, vodkas, tequilas, liqueurs', price: 'dès 35 000' },
+      //   ],
+      // },
     ],
   },
   {
@@ -254,88 +254,89 @@ export const menus: Menu[] = [
     intro: 'Cocktails signature et classiques, mocktails, spiritueux, bières, softs et boissons chaudes.',
     cover: '/images/cocktail.jpg',
     pdf: '/menus/bar-boissons.pdf',
-    sections: [
-      {
-        title: 'Signature mixology',
-        total: 12,
-        unit: 'réf.',
-        items: [
-          { name: 'The Miyu Berry', price: '15 000' },
-          { name: 'Smoky Negroni', price: '11 000' },
-          { name: 'Smoky House', price: '14 000' },
-        ],
-      },
-      {
-        title: 'Classic cocktails',
-        total: 11,
-        unit: 'réf.',
-        items: [
-          { name: 'Pornstar Martini', price: '11 000' },
-          { name: 'Mai Tai', price: '10 000' },
-          { name: 'Espresso Martini', price: '9 000' },
-        ],
-      },
-      {
-        title: 'Mocktails',
-        total: 6,
-        unit: 'réf.',
-        items: [
-          { name: 'Virgin Mojito', price: '7 000' },
-          { name: 'Elderflower Spritzer', price: '7 000' },
-          { name: 'Amber Glow', price: '7 000' },
-        ],
-      },
-      {
-        title: 'Cognac & Armagnac',
-        total: 9,
-        unit: 'réf.',
-        items: [
-          { name: 'Rémy Martin Louis XIII', price: '4 500 000' },
-          { name: 'Hennessy XO', price: '310 000' },
-          { name: 'Hennessy VSOP', price: '100 000' },
-        ],
-      },
-      {
-        title: 'Whiskies',
-        total: 27,
-        unit: 'réf.',
-        items: [
-          { name: 'Johnnie Walker King George V', price: '850 000' },
-          { name: 'Hibiki', price: '300 000' },
-          { name: 'Macallan 12 ans', price: '150 000' },
-        ],
-      },
-      {
-        title: 'Tequila & mezcal',
-        total: 9,
-        unit: 'réf.',
-        items: [
-          { name: 'Clase Azul Durango Mezcal', price: '1 250 000' },
-          { name: 'Don Julio 1942 Reposado', price: '375 000' },
-          { name: 'Patrón Silver', price: '75 000' },
-        ],
-      },
-      {
-        title: 'Vodka, gin & rhum',
-        total: 14,
-        unit: 'réf.',
-        items: [
-          { name: 'Beluga Gold', price: '90 000' },
-          { name: 'Hendrick\'s', price: '55 000' },
-          { name: 'Havana Club Añejo', price: '32 000' },
-        ],
-      },
-      {
-        title: 'Bières, shots & softs',
-        total: 34,
-        unit: 'réf.',
-        items: [
-          { name: 'Corona', price: '3 000' },
-          { name: 'Shots (Woo Woo, Blue Kamikaze…)', price: '5 000' },
-          { name: 'Jus frais (verre)', price: '10 000' },
-        ],
-      },
-    ],
+    sections: []
+    // sections: [
+    //   {
+    //     title: 'Signature mixology',
+    //     total: 12,
+    //     unit: 'réf.',
+    //     items: [
+    //       { name: 'The Miyu Berry', price: '15 000' },
+    //       { name: 'Smoky Negroni', price: '11 000' },
+    //       { name: 'Smoky House', price: '14 000' },
+    //     ],
+    //   },
+    //   {
+    //     title: 'Classic cocktails',
+    //     total: 11,
+    //     unit: 'réf.',
+    //     items: [
+    //       { name: 'Pornstar Martini', price: '11 000' },
+    //       { name: 'Mai Tai', price: '10 000' },
+    //       { name: 'Espresso Martini', price: '9 000' },
+    //     ],
+    //   },
+    //   {
+    //     title: 'Mocktails',
+    //     total: 6,
+    //     unit: 'réf.',
+    //     items: [
+    //       { name: 'Virgin Mojito', price: '7 000' },
+    //       { name: 'Elderflower Spritzer', price: '7 000' },
+    //       { name: 'Amber Glow', price: '7 000' },
+    //     ],
+    //   },
+    //   {
+    //     title: 'Cognac & Armagnac',
+    //     total: 9,
+    //     unit: 'réf.',
+    //     items: [
+    //       { name: 'Rémy Martin Louis XIII', price: '4 500 000' },
+    //       { name: 'Hennessy XO', price: '310 000' },
+    //       { name: 'Hennessy VSOP', price: '100 000' },
+    //     ],
+    //   },
+    //   {
+    //     title: 'Whiskies',
+    //     total: 27,
+    //     unit: 'réf.',
+    //     items: [
+    //       { name: 'Johnnie Walker King George V', price: '850 000' },
+    //       { name: 'Hibiki', price: '300 000' },
+    //       { name: 'Macallan 12 ans', price: '150 000' },
+    //     ],
+    //   },
+    //   {
+    //     title: 'Tequila & mezcal',
+    //     total: 9,
+    //     unit: 'réf.',
+    //     items: [
+    //       { name: 'Clase Azul Durango Mezcal', price: '1 250 000' },
+    //       { name: 'Don Julio 1942 Reposado', price: '375 000' },
+    //       { name: 'Patrón Silver', price: '75 000' },
+    //     ],
+    //   },
+    //   {
+    //     title: 'Vodka, gin & rhum',
+    //     total: 14,
+    //     unit: 'réf.',
+    //     items: [
+    //       { name: 'Beluga Gold', price: '90 000' },
+    //       { name: 'Hendrick\'s', price: '55 000' },
+    //       { name: 'Havana Club Añejo', price: '32 000' },
+    //     ],
+    //   },
+    //   {
+    //     title: 'Bières, shots & softs',
+    //     total: 34,
+    //     unit: 'réf.',
+    //     items: [
+    //       { name: 'Corona', price: '3 000' },
+    //       { name: 'Shots (Woo Woo, Blue Kamikaze…)', price: '5 000' },
+    //       { name: 'Jus frais (verre)', price: '10 000' },
+    //     ],
+    //   },
+    // ],
   },
 ]
 
