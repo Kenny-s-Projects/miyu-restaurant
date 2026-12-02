@@ -130,7 +130,7 @@ test('erreurs en anglais sur la version anglaise', async () => {
 // ---------- Route Express (vraies requêtes HTTP sur un port libre) ----------
 
 async function withServer(opts: Parameters<typeof createApp>[0], run: (base: string) => Promise<void>) {
-  const server = createApp(opts).listen(0)
+  const server = createApp(opts).listen(0, '127.0.0.1') // IPv4 explicite : sur certaines machines (build Hostinger), « 0 » n'écoute qu'en IPv6
   await new Promise((r) => server.once('listening', r))
   const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
   try {
