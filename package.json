@@ -9,6 +9,7 @@
     "start": "node server.mjs",
     "demo": "node demo.mjs",
     "test": "node --test test/*.test.mjs",
+    "build": "node --test test/*.test.mjs",
     "build:page": "python3 -I tools/build.py"
   }
 }
