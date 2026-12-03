@@ -160,7 +160,7 @@ export const menus: Menu[] = [
     title: 'Bouchées & cigares',
     intro: 'Bouchées à partager, cigares de luxe et grandes bouteilles, servis au lounge et sur le rooftop.',
     cover: '/images/cover-lounge.jpg',
-    pdf: 'https://drive.google.com/file/d/12nAoXtnbYL0TscZJjwNm8QdPOXgzNZ2y/view?usp=sharing',
+    pdf: '/menus/bar-boissons.pdf', // même carte que Bar & boissons (l'ancien PDF lounge sur Google Drive est retiré)
     sections: [
       {
         title: 'Bouchées lounge',
