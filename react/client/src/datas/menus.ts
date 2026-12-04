@@ -160,7 +160,7 @@ export const menus: Menu[] = [
     title: 'Bouchées & cigares',
     intro: 'Bouchées à partager, cigares de luxe et grandes bouteilles, servis au lounge et sur le rooftop.',
     cover: '/images/cover-lounge.jpg',
-    pdf: '/menus/bar-boissons.pdf', // même carte que Bar & boissons (l'ancien PDF lounge sur Google Drive est retiré)
+    pdf: '/menus/lounge.pdf', // fichier dédié à l'onglet Lounge (fourni par MIYU le 04/12/2026)
     sections: [
       {
         title: 'Bouchées lounge',
