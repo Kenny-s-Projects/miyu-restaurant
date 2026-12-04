@@ -159,7 +159,7 @@ export const menus: Menu[] = [
     kicker: 'Menu lounge',
     title: 'Bouchées & cigares',
     intro: 'Bouchées à partager, cigares de luxe et grandes bouteilles, servis au lounge et sur le rooftop.',
-    cover: '/images/cover-lounge.jpg',
+    cover: '/images/cover-lounge-bar.jpg', // 1re page du PDF /menus/lounge.pdf
     pdf: '/menus/lounge.pdf', // fichier dédié à l'onglet Lounge (fourni par MIYU le 04/12/2026)
     sections: [
       {
