@@ -4,6 +4,9 @@ import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
 import ScrollToTop from './components/layout/ScrollToTop'
 import Seo from './components/layout/Seo'
+import ChristmasBanner from './components/christmas/ChristmasBanner'
+import Snowfall from './components/christmas/Snowfall'
+import { christmas } from './datas/christmas'
 import { ReservationProvider } from './components/reservation/ReservationContext'
 import Home from './pages/Home'
 import Menu from './pages/Menu'
@@ -27,6 +30,7 @@ export default function App() {
           <ScrollToTop />
           <Seo />
           <div className="w-full overflow-hidden">
+            {christmas.enabled && <ChristmasBanner />}
             <Header />
             <main>
               <Routes>
@@ -41,6 +45,7 @@ export default function App() {
             </main>
             <Footer />
           </div>
+          {christmas.enabled && <Snowfall />}
         </ReservationProvider>
       </MotionConfig>
     </LazyMotion>

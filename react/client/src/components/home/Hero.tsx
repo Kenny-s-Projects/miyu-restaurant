@@ -4,6 +4,8 @@ import { useReservation } from '../reservation/ReservationContext'
 import Button from '../ui/Button'
 import Carousel from '../ui/Carousel'
 import Reveal from '../ui/Reveal'
+import HeroVideo from '../christmas/HeroVideo'
+import { christmas } from '../../datas/christmas'
 
 const arch = { initial: { opacity: 0, y: 40, scale: 0.97 }, animate: { opacity: 1, y: 0, scale: 1 } }
 
@@ -22,8 +24,9 @@ export default function Hero() {
   const { t, to } = useTranslation()
   const { open } = useReservation()
   return (
-    <section className="bg-arches relative">
-      <div className="mx-auto flex max-w-site flex-wrap items-center gap-8 px-6 pb-16 pt-12 md:gap-14 md:pb-24 md:pt-[72px]">
+    <section className="bg-arches relative overflow-hidden">
+      {christmas.enabled && <HeroVideo />}
+      <div className="relative mx-auto flex max-w-site flex-wrap items-center gap-8 px-6 pb-16 pt-12 md:gap-14 md:pb-24 md:pt-[72px]">
         <div className="flex min-w-0 flex-[1_1_460px] flex-col gap-[26px]">
           <Reveal onMount delay={0.55} as="p" className="m-0 text-[13px] uppercase tracking-[0.32em] text-miyu-gold">
             {t('Restaurant · Lounge bar · Rooftop')}

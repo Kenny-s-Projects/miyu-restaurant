@@ -8,6 +8,7 @@ import { menus, highlights } from '../src/datas/menus'
 import { bottles } from '../src/datas/bottles'
 import { events, loungeSlides } from '../src/datas/events'
 import { contact } from '../src/datas/contact'
+import { banner, brunch, christmas, noelDay, noelDinner } from '../src/datas/christmas'
 
 const EN = en as Record<string, string>
 const SRC = new URL('../src', import.meta.url).pathname
@@ -39,6 +40,10 @@ walk(highlights, 'datas/menus.ts')
 walk(bottles, 'datas/bottles.ts')
 walk(events, 'datas/events.ts')
 walk(loungeSlides, 'datas/events.ts')
+// Saison de Noël : tous les textes des données, plus le libellé du compte à rebours
+const xmasTexts = (v: unknown): string[] =>
+  typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(xmasTexts) : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => (['image', 'date', 'countdownTo'].includes(k) ? [] : xmasTexts(x))) : []
+for (const s of [...xmasTexts([banner, brunch, noelDay, noelDinner, christmas.bookBefore]), 'Noël chez MIYU dans']) if (!(s in EN)) missing.set(s, 'datas/christmas.ts')
 for (const s of [...contact.addressLines, ...contact.hours]) if (!(s in EN)) missing.set(s, 'datas/contact.ts')
 for (const s of ['plat', 'plats', 'réf.', 'autres dans le menu complet']) if (!(s in EN)) missing.set(s, 'i18n/useTranslation.ts')
 
