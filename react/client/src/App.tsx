@@ -12,11 +12,15 @@ import Home from './pages/Home'
 import Menu from './pages/Menu'
 import Contact from './pages/Contact'
 import Lounge from './pages/Lounge'
+import Order from './pages/Order'
+import { OrderProvider } from './components/order/OrderContext'
+import CartDrawer from './components/order/CartDrawer'
 
 const PAGES = [
   { path: '/', element: <Home /> },
   { path: '/menu', element: <Menu /> },
   { path: '/contact', element: <Contact /> },
+  { path: '/commander', element: <Order /> },
   { path: '/lounge', element: <Lounge /> }, // masquée : aucun lien n'y mène
 ]
 
@@ -27,6 +31,7 @@ export default function App() {
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
         <ReservationProvider>
+        <OrderProvider>
           <ScrollToTop />
           <Seo />
           <div className="w-full overflow-hidden">
@@ -46,6 +51,8 @@ export default function App() {
             <Footer />
           </div>
           {christmas.enabled && <Snowfall />}
+          <CartDrawer />
+        </OrderProvider>
         </ReservationProvider>
       </MotionConfig>
     </LazyMotion>

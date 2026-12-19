@@ -9,6 +9,7 @@ import { bottles } from '../src/datas/bottles'
 import { events, loungeSlides } from '../src/datas/events'
 import { contact } from '../src/datas/contact'
 import { banner, brunch, christmas, noelDay, noelDinner } from '../src/datas/christmas'
+import { carte } from '../src/datas/carte'
 
 const EN = en as Record<string, string>
 const SRC = new URL('../src', import.meta.url).pathname
@@ -44,6 +45,8 @@ walk(loungeSlides, 'datas/events.ts')
 const xmasTexts = (v: unknown): string[] =>
   typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(xmasTexts) : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => (['image', 'date', 'countdownTo'].includes(k) ? [] : xmasTexts(x))) : []
 for (const s of [...xmasTexts([banner, brunch, noelDay, noelDinner, christmas.bookBefore]), 'Noël chez MIYU dans']) if (!(s in EN)) missing.set(s, 'datas/christmas.ts')
+// Commande en ligne : noms des cartes et des catégories (les noms de produits restent en français)
+for (const mn of carte) for (const s of [mn.label, ...mn.categories.map((c) => c.title)]) if (!(s in EN)) missing.set(s, 'datas/carte.ts')
 for (const s of [...contact.addressLines, ...contact.hours]) if (!(s in EN)) missing.set(s, 'datas/contact.ts')
 for (const s of ['plat', 'plats', 'réf.', 'autres dans le menu complet']) if (!(s in EN)) missing.set(s, 'i18n/useTranslation.ts')
 

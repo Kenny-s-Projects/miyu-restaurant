@@ -59,3 +59,23 @@ export interface Photo {
   src: string
   alt: string
 }
+
+/** Produit de la carte complète (commande en ligne). price null = prix à confirmer. */
+export interface OrderItem {
+  id: string
+  name: string
+  price: number | null
+  /** Prix au verre (vins, spiritueux) */
+  glass?: number
+}
+
+export interface OrderCategory {
+  title: string
+  items: OrderItem[]
+}
+
+export interface OrderMenu {
+  id: 'resto' | 'vins' | 'boissons'
+  label: string
+  categories: OrderCategory[]
+}

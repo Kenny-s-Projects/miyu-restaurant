@@ -2,12 +2,14 @@ import { Link, NavLink } from 'react-router-dom'
 import { m } from 'motion/react'
 import { useTranslation } from '../../i18n/useTranslation'
 import { useReservation } from '../reservation/ReservationContext'
+import CartButton from '../order/CartButton'
 
 // Liens du menu. La page Lounge existe (/lounge) mais reste masquée : pour la réactiver, ajouter
 // { path: '/lounge', label: 'Lounge' } ici.
 const LINKS = [
   { path: '/', label: 'Accueil' },
   { path: '/menu', label: 'La carte' },
+  { path: '/commander', label: 'Commander' },
   { path: '/contact', label: 'Contact' },
 ]
 
@@ -43,7 +45,8 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 md:gap-3">
+          <CartButton />
           <Link
             to={switchTo}
             hrefLang={lang === 'fr' ? 'en' : 'fr'}

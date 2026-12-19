@@ -47,6 +47,16 @@ export const PAGES: Record<string, Record<Lang, PageMeta>> = {
       description: `Book a table or write to us: K Galerie, avenue François Charles, Pointe-Noire. ${contact.phone} · ${contact.email}.`,
     },
   },
+  '/commander': {
+    fr: {
+      title: 'Commander en ligne — MIYU, Pointe-Noire',
+      description: 'Commandez les plats, cocktails et bouteilles de MIYU sur WhatsApp, de 12h à 23h. À emporter ou livré, livraison offerte à Pointe-Noire.',
+    },
+    en: {
+      title: 'Order online — MIYU, Pointe-Noire',
+      description: "Order MIYU's dishes, cocktails and bottles on WhatsApp, from 12 pm to 11 pm. Pick-up or delivery, free delivery in Pointe-Noire.",
+    },
+  },
   '/lounge': {
     fr: { title: 'Lounge & Rooftop — MIYU, Pointe-Noire', description: 'Cocktails signature, grandes bouteilles et soirées au rooftop de MIYU.', noindex: true },
     en: { title: 'Lounge & Rooftop — MIYU, Pointe-Noire', description: 'Signature cocktails, large bottles and rooftop nights at MIYU.', noindex: true },
