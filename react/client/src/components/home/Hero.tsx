@@ -45,8 +45,8 @@ export default function Hero() {
             <Button size="lg" onClick={() => open()}>
               {t('Réserver une table')}
             </Button>
-            <Button size="lg" variant="outline" to={to('/menu')}>
-              {t('Découvrir la carte')}
+            <Button size="lg" variant="outline" to={to('/commander')}>
+              {t('Commander')}
             </Button>
           </Reveal>
         </div>
